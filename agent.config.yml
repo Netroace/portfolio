@@ -1,0 +1,9 @@
+model:
+  provider: deepseek
+  id: deepseek-v4-flash
+  apiKey: sk-03c33aea52eb4340b1e42a6b1de7cc1b
+
+webui:
+  title: "UI-TARS Desktop"
+  welcomeTitle: "欢迎使用 UI-TARS Desktop 🤖"
+  subtitle: "DeepSeek V4 Flash 驱动 - 用自然语言控制你的电脑"
