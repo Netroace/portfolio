@@ -1503,3 +1503,335 @@ input, textarea { font-family: inherit; outline: none; }
 
 .timeline-card:nth-child(2).visible { animation-delay: 0.15s; }
 .timeline-card:nth-child(3).visible { animation-delay: 0.3s; }
+
+/* ===== 技能标签（新） ===== */
+.skills-modern {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.skill-group {
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    transition: all var(--transition);
+}
+
+.skill-group:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(108,92,231,0.1);
+    transform: translateY(-4px);
+}
+
+.skill-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.skill-group-header i {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(253,121,168,0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--primary);
+}
+
+.skill-group-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--primary);
+    background: linear-gradient(135deg, rgba(108,92,231,0.08), rgba(253,121,168,0.08));
+    border: 1px solid rgba(108,92,231,0.12);
+    transition: all var(--transition);
+}
+
+.skill-tag:hover {
+    background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(253,121,168,0.15));
+    transform: translateY(-1px);
+}
+
+/* ===== 作品集网格 ===== */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.portfolio-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+
+.portfolio-item:nth-child(1),
+.portfolio-item:nth-last-child(1) {
+    grid-column: span 2;
+    aspect-ratio: 2 / 1;
+}
+
+.portfolio-item img,
+.portfolio-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.portfolio-item:hover img,
+.portfolio-item:hover video {
+    transform: scale(1.08);
+}
+
+.portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-overlay span {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.portfolio-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    color: var(--primary);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.portfolio-play-btn:hover {
+    background: white;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ===== 响应式 - 作品集和技能 ===== */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .skills-modern {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .portfolio-item:nth-child(1),
+    .portfolio-item:nth-last-child(1) {
+        grid-column: span 2;
+        aspect-ratio: 16 / 9;
+    }
+    .skills-modern {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+    .portfolio-item:nth-child(1),
+    .portfolio-item:nth-last-child(1) {
+        aspect-ratio: 4 / 3;
+    }
+}
+/* ===== 教育经历 ===== */
+.education-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    transition: all var(--transition);
+}
+
+.education-highlights:hover {
+    box-shadow: var(--shadow-md);
+    border-color: rgba(108,92,231,0.1);
+}
+
+.edu-highlight-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.edu-highlight-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(253,121,168,0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--primary);
+}
+
+.edu-highlight-text h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.edu-highlight-text p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.edu-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--primary-light), transparent);
+    opacity: 0.2;
+    margin: 0;
+}
+
+.edu-highlight-card:first-child {
+    padding-top: 0;
+}
+.edu-highlight-card:last-child {
+    padding-bottom: 0;
+}
+
+/* ===== 作品集筛选 ===== */
+.portfolio-filter {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.portfolio-filter .filter-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid rgba(108,92,231,0.1);
+    transition: all var(--transition);
+    cursor: pointer;
+}
+
+.portfolio-filter .filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.portfolio-filter .filter-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(108,92,231,0.3);
+}
+
+/* ===== 项目视频展示 ===== */
+.project-card-reverse {
+    grid-template-columns: 1fr 1fr;
+    direction: ltr;
+}
+
+.project-showcase-video {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: #000;
+}
+
+.project-showcase-video video {
+    width: 100%;
+    display: block;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .education-highlights {
+        padding: 24px;
+    }
+    .edu-highlight-card {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .project-card-reverse {
+        grid-template-columns: 1fr;
+    }
+    .project-showcase-video video {
+        max-height: 280px;
+    }
+    .portfolio-filter {
+        gap: 8px;
+    }
+    .portfolio-filter .filter-btn {
+        padding: 8px 18px;
+        font-size: 0.82rem;
+    }
+}
+
+/* ===== 作品集tall项 ===== */
+.portfolio-item-tall {
+    grid-row: span 2;
+}

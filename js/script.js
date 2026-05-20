@@ -15,23 +15,19 @@ let lastScroll = 0;
 window.addEventListener('scroll', () => {
     const currentScroll = window.scrollY;
 
-    // 导航栏背景
     if (currentScroll > 50) {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
     }
 
-    // 返回顶部按钮
     if (currentScroll > 500) {
         backToTop.classList.add('show');
     } else {
         backToTop.classList.remove('show');
     }
 
-    // 活跃导航链接
     updateActiveLink();
-
     lastScroll = currentScroll;
 });
 
@@ -64,7 +60,6 @@ hamburger.addEventListener('click', () => {
     document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
 });
 
-// 点击导航链接后关闭菜单
 navLinks.forEach(link => {
     link.addEventListener('click', () => {
         hamburger.classList.remove('active');
@@ -86,7 +81,6 @@ function setTheme(theme) {
         : '<i class="fas fa-moon"></i>';
 }
 
-// 初始化主题
 setTheme(getTheme());
 
 themeToggle.addEventListener('click', () => {
@@ -97,13 +91,11 @@ themeToggle.addEventListener('click', () => {
 // ===== 项目筛选 =====
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        // 更新按钮状态
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
         const filter = btn.dataset.filter;
 
-        // 筛选项目
         projectCards.forEach(card => {
             if (filter === 'all' || card.dataset.category === filter) {
                 card.style.display = 'block';
@@ -133,7 +125,6 @@ const observer = new IntersectionObserver((entries) => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
 
-            // 触发技能条动画
             const progressBars = entry.target.querySelectorAll('.skill-progress');
             progressBars.forEach(bar => {
                 const width = bar.dataset.width;
@@ -142,7 +133,6 @@ const observer = new IntersectionObserver((entries) => {
                 }, 200);
             });
 
-            // 触发数字动画
             const statNumbers = entry.target.querySelectorAll('.stat-number');
             statNumbers.forEach(num => {
                 animateNumber(num);
@@ -151,19 +141,18 @@ const observer = new IntersectionObserver((entries) => {
     });
 }, observerOptions);
 
-// 观察所有需要动画的元素
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// 为区块添加动画类
-document.querySelectorAll('.section-header, .about-grid, .projects-grid, .skills-content, .contact-content, .eval-grid, .timeline')
+document.querySelectorAll('.section-header, .about-grid, .projects-grid, .skills-content, .contact-content, .eval-grid, .timeline, .portfolio-grid, .skills-modern')
     .forEach(el => {
         el.classList.add('fade-in');
         observer.observe(el);
     });
 
-// ===== 数字递增动画 =====
+// ===== 数字递增动画（支持大数格式化） =====
 function animateNumber(element) {
     const target = parseInt(element.dataset.target);
+    const suffix = element.dataset.suffix || '';
     const duration = 2000;
     const step = Math.max(1, Math.floor(target / 60));
     let current = 0;
@@ -171,10 +160,10 @@ function animateNumber(element) {
     const timer = setInterval(() => {
         current += step;
         if (current >= target) {
-            element.textContent = target;
+            element.textContent = target.toLocaleString() + suffix;
             clearInterval(timer);
         } else {
-            element.textContent = current;
+            element.textContent = Math.floor(current).toLocaleString() + suffix;
         }
     }, duration / (target / step));
 }
@@ -194,7 +183,6 @@ contactForm.addEventListener('submit', (e) => {
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 发送中...';
     btn.disabled = true;
 
-    // 模拟发送
     setTimeout(() => {
         btn.innerHTML = '<i class="fas fa-check"></i> 发送成功！';
         btn.style.background = 'linear-gradient(135deg, #00b894, #00cec9)';
@@ -208,7 +196,7 @@ contactForm.addEventListener('submit', (e) => {
     }, 1500);
 });
 
-// ===== 平滑滚动（兼容） =====
+// ===== 平滑滚动 =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
@@ -222,7 +210,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ===== 视差效果（英雄区） =====
+// ===== 视差效果 =====
 const heroBg = document.querySelector('.hero-bg');
 if (heroBg) {
     window.addEventListener('scroll', () => {
@@ -239,8 +227,6 @@ document.addEventListener('keydown', (e) => {
         document.body.style.overflow = '';
     }
 });
-
-console.log('✨ Portfolio site loaded successfully!');
 
 // ===== 时间线卡片滚动动画 =====
 const timelineObserver = new IntersectionObserver((entries) => {
@@ -259,9 +245,35 @@ document.querySelectorAll('.timeline-card').forEach(card => {
 let scrollTimeout;
 window.addEventListener('scroll', () => {
     clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-        // 更新导航链接已经由主 scroll 事件处理
-    }, 50);
+    scrollTimeout = setTimeout(() => {}, 50);
 }, { passive: true });
 
 console.log('✨ 汪琦的简历网站加载完成！');
+
+// ===== 作品集筛选 =====
+const portfolioFilterBtns = document.querySelectorAll('#portfolio .filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+portfolioFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        portfolioFilterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        portfolioItems.forEach(item => {
+            if (filter === 'all' || item.dataset.category === filter) {
+                item.style.display = 'block';
+                item.style.opacity = '0';
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                }, 50);
+            } else {
+                item.style.opacity = '0';
+                setTimeout(() => {
+                    item.style.display = 'none';
+                }, 250);
+            }
+        });
+    });
+});
