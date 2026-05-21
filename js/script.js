@@ -133,10 +133,6 @@ const observer = new IntersectionObserver((entries) => {
                 }, 200);
             });
 
-            const statNumbers = entry.target.querySelectorAll('.stat-number');
-            statNumbers.forEach(num => {
-                animateNumber(num);
-            });
         }
     });
 }, observerOptions);
